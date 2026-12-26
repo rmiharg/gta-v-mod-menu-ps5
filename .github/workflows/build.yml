@@ -1,0 +1,39 @@
+name: Build SPRX Injector ELF
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y cmake ninja-build clang lld llvm
+
+      - name: Install ps5-payload-dev SDK
+        run: |
+          git clone --depth 1 https://github.com/john-tornblom/ps5-payload-dev.git /tmp/ps5-payload-dev
+          cd /tmp/ps5-payload-dev
+          make
+          echo "PS5_PAYLOAD_SDK=/tmp/ps5-payload-dev" >> $GITHUB_ENV
+
+      - name: Build
+        run: |
+          mkdir -p build
+          bash build.sh
+
+      - name: Upload ELF artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: sprx_injector
+          path: |
+            build/sprx_injector.elf
+            build/blob.bin
+            build/blob_syms.txt
