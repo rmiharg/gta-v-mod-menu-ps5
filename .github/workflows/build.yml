@@ -19,7 +19,7 @@ jobs:
 
       - name: Install ps5-payload-dev SDK
         run: |
-          git clone --depth 1 https://github.com/john-tornblom/ps5-payload-dev.git /tmp/ps5-payload-dev
+          git clone --depth 1 https://github.com/ps5-payload-dev/sdk.git /tmp/ps5-payload-dev
           cd /tmp/ps5-payload-dev
           make
           echo "PS5_PAYLOAD_SDK=/tmp/ps5-payload-dev" >> $GITHUB_ENV
